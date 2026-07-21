@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>हिरवा मळा - सेंद्रिय उत्पादने</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome (आयकॉन्ससाठी) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- फॅव्हिकॉन (Leaf आयकॉन) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+    <style>
+        /* ===== रीसेट आणि बेस ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #FAFAF5;
+            color: #1C1C1C;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2E7D32;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #F9A825;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        .btn {
+            display: inline-block;
+            background: #FF6F00;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 111, 0, 0.3);
+            background: #e65c00;
+        }
+        /* ===== नेव्हिगेशन ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(46, 125, 50, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        .logo i {
+            color: #F9A825;
+            margin-right: 8px;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            margin-right: 20px;
+        }
+        .nav-links a {
+            color: #fff;
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #F9A825;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: #F9A825;
+        }
+        
+        /* Cart Icon Navbar */
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+        .cart-icon-container:hover {
+            color: #F9A825;
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #FF6F00;
+            color: #fff;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            margin-left: 15px;
+        }
+
+        /* ===== कार्ट सायडबार (Cart Sidebar) ===== */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 10000;
+            display: none;
+        }
+        .cart-overlay.active {
+            display: block;
+        }
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: #fff;
+            z-index: 10001;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.active {
+            right: 0;
+        }
+        .cart-header {
+            padding: 20px;
+            background: #2E7D32;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .cart-item-info h4 {
+            font-size: 1rem;
+            color: #1C1C1C;
+        }
+        .cart-item-info p {
+            font-size: 0.9rem;
+            color: #2E7D32;
+            font-weight: 600;
+        }
+        .remove-item {
+            color: #d32f2f;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            padding: 5px;
+        }
+        .remove-item:hover {
+            color: #b71c1c;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: #FAFAF5;
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .btn-checkout {
+            width: 100%;
+            background: #25D366; /* WhatsApp Green */
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-checkout:hover {
+            background: #128C7E;
+        }
+
+        /* ===== हिरो सेक्शन ===== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200&h=600&fit=crop') center/cover no-repeat;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .hero-content .btn {
+            font-size: 1.2rem;
+            padding: 15px 40px;
+        }
+        /* ===== अबाउट ===== */
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1 1 300px;
+        }
+        .about-text h3 {
+            color: #2E7D32;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        .about-text ul {
+            margin-top: 20px;
+        }
+        .about-text ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-text ul li i {
+            color: #F9A825;
+            font-size: 1.3rem;
+        }
+        .about-image {
+            flex: 1 1 300px;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.4s;
+        }
+        .about-image img:hover {
+            transform: scale(1.02);
+        }
+        /* ===== प्रॉडक्ट्स ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(46, 125, 50, 0.15);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-card h3 {
+            font-size: 1.3rem;
+            margin: 15px 0 5px;
+            color: #2E7D32;
+        }
+        .product-card .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #FF6F00;
+            margin-bottom: 10px;
+        }
+        .product-card .btn-sm {
+            background: #2E7D32;
+            color: #fff;
+            padding: 8px 25px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .product-card .btn-sm:hover {
+            background: #1b5e20;
+            transform: scale(1.05);
+        }
+        
+        /* ===== ट्रॅकिंग सेक्शन ===== */
+        .tracking-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .tracking-box input {
+            width: 70%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-right: 10px;
+            margin-bottom: 15px;
+            transition: border 0.3s;
+        }
+        .tracking-box input:focus {
+            border-color: #2E7D32;
+            outline: none;
+        }
+        .tracking-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            font-weight: 600;
+        }
+        .tracking-result.success {
+            background: #E8F5E9;
+            color: #2E7D32;
+            display: block;
+        }
+        .tracking-result.error {
+            background: #FFEBEE;
+            color: #C62828;
+            display: block;
+        }
+
+        /* ===== संपर्क ===== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        .contact-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2E7D32;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+            font-family: inherit;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #2E7D32;
+            outline: none;
+        }
+        .contact-form .error-message {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .contact-form .error-message.show {
+            display: block;
+        }
+        .contact-form input.error,
+        .contact-form textarea.error {
+            border-color: #d32f2f;
+        }
+        .contact-form .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        
+        /* ===== Checkout Modal & Features ===== */
+        .checkout-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: #fff;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            z-index: 10002;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+        }
+        .checkout-modal.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .checkout-modal h3 {
+            margin-bottom: 20px;
+            color: #2E7D32;
+            text-align: center;
+        }
+        .checkout-modal .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .checkout-modal label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1C1C1C;
+        }
+        .checkout-modal input, .checkout-modal textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .checkout-modal button.submit-btn {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+        .checkout-modal button.submit-btn:disabled {
+            background: #9E9E9E;
+            cursor: not-allowed;
+        }
+        .checkout-modal .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #555;
+        }
+        
+        /* Spinner */
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* ===== Success Popup ===== */
+        .success-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #E8F5E9;
+            border: 2px solid #2E7D32;
+            padding: 30px;
+            border-radius: 15px;
+            z-index: 10003;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            width: 90%;
+            max-width: 400px;
+        }
+        .success-popup h2 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        .success-popup p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #1C1C1C;
+        }
+        .success-popup .order-id {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FF6F00;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* ===== फूटर ===== */
+        footer {
+            background: #1C1C1C;
+            color: #ddd;
+            padding: 40px 0 20px;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .footer-grid div {
+            flex: 1 1 200px;
+        }
+        .footer-grid h4 {
+            color: #F9A825;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        .footer-grid p, .footer-grid a {
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .footer-grid .social a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.6rem;
+            color: #ddd;
+            transition: color 0.3s;
+        }
+        .footer-grid .social a:hover {
+            color: #F9A825;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        /* ===== व्हॉट्सॲप फ्लोटिंग बटण ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+            z-index: 999;
+            border: none;
+            cursor: pointer;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+        /* ===== स्क्रोल-टू-टॉप ===== */
+        .scroll-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #2E7D32;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            z-index: 999;
+            border: none;
+            cursor: pointer;
+        }
+        .scroll-top.show {
+            display: flex;
+        }
+        .scroll-top:hover {
+            background: #1b5e20;
+            transform: translateY(-5px);
+        }
+        /* ===== ॲनिमेशन (फेड-इन) ===== */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* ===== रिस्पॉन्सिव्ह ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: rgba(46, 125, 50, 0.95);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .about-grid {
+                flex-direction: column;
+            }
+            .contact-form {
+                padding: 25px;
+            }
+            .tracking-box input {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero {
+                height: 70vh;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cart-sidebar {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== नेव्हिगेशन ===== -->
+    <nav>
+        <div class="container">
+            <div class="logo"><i class="fas fa-leaf"></i> हिरवा मळा</div>
+            
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#tracking">Track Order</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <div class="cart-icon-container" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== हिरो ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-section">
+            <h1>शेतापासून थेट तुमच्या स्वयंपाकघरापर्यंत</h1>
+            <p>१००% नैसर्गिक, कीटकनाशकमुक्त सेंद्रिय उत्पादने</p>
+            <a href="#products" class="btn">आता खरेदी करा <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- ===== अबाउट ===== -->
+    <section id="about" class="container fade-section">
+        <h2>आमच्याबद्दल</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>निसर्गाच्या जवळ, आरोग्याच्या जवळ</h3>
+                <p>‘हिरवा मळा’ हा एक छोटा प्रयत्न आहे – स्थानिक शेतकऱ्यांची सेंद्रिय उत्पादने थेट तुमच्यापर्यंत पोहोचवण्याचा. आम्ही रसायने, कीटकनाशके न वापरता, पारंपरिक शेती पद्धतींना प्रोत्साहन देतो.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> १००% कीटकनाशकमुक्त</li>
+                    <li><i class="fas fa-check-circle"></i> थेट शेतकऱ्याकडून खरेदी</li>
+                    <li><i class="fas fa-check-circle"></i> शेतकऱ्यांना न्याय्य मूल्य</li>
+                    <li><i class="fas fa-check-circle"></i> ताजी आणि पौष्टिक उत्पादने</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&h=400&fit=crop" alt="सेंद्रिय शेती">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== प्रॉडक्ट्स ===== -->
+    <section id="products" class="container fade-section">
+        <h2>आमची उत्पादने</h2>
+        <div class="products-grid">
+            <!-- कार्ड १ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&h=200&fit=crop" alt="सेंद्रिय तांदूळ">
+                <h3 style="color: #2e7d32; font-size: 18px;">सेंद्रिय तांदूळ (इंद्रायणी)</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ १४५ / kg</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२४% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ ११० / kg</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('सेंद्रिय तांदूळ (इंद्रायणी)', 110)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड २ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=300&h=200&fit=crop" alt="ताजी फळे">
+                <h3 style="color: #2e7d32; font-size: 18px;">ताजी हंगामी फळे</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ १६० / kg</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२५% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ १२० / kg</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('ताजी हंगामी फळे', 120)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ३ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=300&h=200&fit=crop" alt="गांडूळ खत">
+                <h3 style="color: #2e7d32; font-size: 18px;">गांडूळ खत (वर्मी)</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ २०० / kg</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२५% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ १५० / kg</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('गांडूळ खत', 150)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ४ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=300&h=200&fit=crop" alt="नैसर्गिक मसाले">
+                <h3 style="color: #2e7d32; font-size: 18px;">नैसर्गिक मसाले</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ १२० / kg</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२५% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ ९० / kg</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('नैसर्गिक मसाले', 90)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ५ -->
+            <div class="product-card">
+                <img src="assets/images/gul.png" alt="सेंद्रिय गूळ">
+                <h3 style="color: #2e7d32; font-size: 18px;">रसायनमुक्त सेंद्रिय गूळ</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ ११० / kg</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२७% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ ८० / kg</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('सेंद्रिय गूळ', 80)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ६ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=300&h=200&fit=crop" alt="शेंगदाणा तेल">
+                <h3 style="color: #2e7d32; font-size: 18px;">लाकडी घाणा शेंगदाणा तेल</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ ३८० / लिटर</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२६% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ २८० / लिटर</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('शेंगदाणा तेल', 280)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ७ -->
+            <div class="product-card">
+                <img src="assets/images/toor-dal.png" alt="गावरान तूर डाळ">
+                <h3 style="color: #2e7d32; font-size: 18px;">गावरान तूर डाळ</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ १७० / kg</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२३% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ १३० / kg</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('गावरान तूर डाळ', 130)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ८ -->
+            <div class="product-card">
+                <img src="assets/images/halad.png" alt="सेंद्रिय हळद">
+                <h3 style="color: #2e7d32; font-size: 18px;">सेंद्रिय हळद पावडर</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ ६५ / १०० ग्रॅम</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२३% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ ५० / १०० ग्रॅम</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('सेंद्रिय हळद पावडर', 50)">खरेदी करा</button>
+            </div>
+            <!-- कार्ड ९ -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=300&h=200&fit=crop" alt="भाज्यांची बास्केट">
+                <h3 style="color: #2e7d32; font-size: 18px;">ताज्या भाज्यांची बास्केट</h3>
+                <p style="margin: 5px 0;"><del style="color: #f44336; font-size: 14px;">MRP: ₹ २६० / बास्केट</del> <span style="color: #4caf50; font-weight: bold; font-size: 14px;">(२३% सूट)</span></p>
+                <p style="font-weight: bold; color: #333; font-size: 18px; margin: 5px 0;">₹ २०० / बास्केट</p>
+                <p style="font-size: 11px; color: #777;">(+१८% GST आणि डिलिव्हरी लागू)</p>
+                <button class="btn-sm" style="width: 100%; margin-top: 10px;" onclick="addToCart('ताज्या भाज्यांची बास्केट', 200)">खरेदी करा</button>
+            </div>
+            
+            <!-- Coming Soon १ -->
+            <div class="product-card" style="opacity: 0.7; background-color: #f5f5f5;">
+                <div style="height:200px; display:flex; align-items:center; justify-content:center; background:#ddd; border-radius: 8px 8px 0 0;"><i class="fas fa-image fa-3x" style="color:#aaa;"></i></div>
+                <h3 style="color: #555; font-size: 18px; margin-top: 15px;">शुद्ध गावरान तूप (A2 Ghee)</h3>
+                <p style="font-weight: bold; color: #777; font-size: 16px; margin: 5px 0;">किंमत लवकरच जाहीर होईल</p>
+                <button disabled style="background-color: #ccc; color: #666; border: none; padding: 8px 15px; border-radius: 5px; width: 100%; margin-top: 10px; cursor: not-allowed;">लवकरच येत आहे (Coming Soon)</button>
+            </div>
+            <!-- Coming Soon २ -->
+            <div class="product-card" style="opacity: 0.7; background-color: #f5f5f5;">
+                <div style="height:200px; display:flex; align-items:center; justify-content:center; background:#ddd; border-radius: 8px 8px 0 0;"><i class="fas fa-image fa-3x" style="color:#aaa;"></i></div>
+                <h3 style="color: #555; font-size: 18px; margin-top: 15px;">सेंद्रिय गहू (खापली)</h3>
+                <p style="font-weight: bold; color: #777; font-size: 16px; margin: 5px 0;">किंमत लवकरच जाहीर होईल</p>
+                <button disabled style="background-color: #ccc; color: #666; border: none; padding: 8px 15px; border-radius: 5px; width: 100%; margin-top: 10px; cursor: not-allowed;">लवकरच येत आहे (Coming Soon)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ट्रॅकिंग ===== -->
+    <section id="tracking" class="container fade-section">
+        <h2>ऑर्डर ट्रॅक करा</h2>
+        <div class="tracking-box">
+            <p style="margin-bottom: 20px; color: #666;">तुमचा Order ID किंवा मोबाईल नंबर टाकून ऑर्डरचे स्टेटस तपासा.</p>
+            <form onsubmit="return handleTracking(event)" style="display: flex; justify-content: center; flex-wrap: wrap;">
+                <input type="text" id="trackId" placeholder="उदा. HM-1234" required>
+                <button type="submit" class="btn" style="border-radius: 10px; padding: 12px 25px;">ट्रॅक करा</button>
+            </form>
+            <div id="trackingResult" class="tracking-result"></div>
+        </div>
+    </section>
+
+    <!-- ===== संपर्क ===== -->
+    <section id="contact" class="container fade-section">
+        <h2>आमच्याशी संपर्क साधा</h2>
+        <div class="contact-form">
+            <form id="contactForm" onsubmit="return handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">नाव</label>
+                    <input type="text" id="name" placeholder="तुमचे नाव" required>
+                    <div class="error-message" id="nameError">कृपया नाव भरा.</div>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">मोबाईल नंबर</label>
+                    <input type="tel" id="mobile" placeholder="९८७६५४३२१०" required>
+                    <div class="error-message" id="mobileError">कृपया १० अंकी योग्य मोबाईल नंबर भरा.</div>
+                </div>
+                <div class="form-group">
+                    <label for="message">संदेश</label>
+                    <textarea id="message" rows="4" placeholder="तुमचा संदेश..." required></textarea>
+                    <div class="error-message" id="messageError">कृपया संदेश लिहा.</div>
+                </div>
+                <button type="submit" class="btn">पाठवा <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== नियम आणि अटी (Terms & Conditions) ===== -->
+    <section id="terms-section" class="container fade-section" style="background: #fff; padding: 40px; border-radius: 15px; margin-bottom: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+        <h2>नियम आणि अटी</h2>
+        <div style="text-align: left; line-height: 1.8; color: #444;">
+            <p><strong>१. ऑर्डर रद्द करणे आणि रिफंड (Cancellation & Refund Policy)</strong><br>
+            • ग्राहकाने प्लेस केलेली ऑर्डर कॅन्सल (रद्द) केल्यास, भरलेल्या एकूण रकमेपैकी ५०% रक्कम रिफंड म्हणून परत केली जाईल.<br>
+            • या रिफंड प्रक्रियेवर सरकारी नियमांनुसार १८% GST (कर) कपात केली जाईल आणि उर्वरित रक्कम ग्राहकाच्या खात्यात जमा होईल.<br>
+            • माल डिलिव्हरीसाठी घरातून किंवा गोदामातून बाहेर पडल्यानंतर कोणतीही ऑर्डर रद्द करता येणार नाही.</p>
+            <br>
+            <p><strong>२. डिलिव्हरी आणि शिपिंग (Delivery Terms)</strong><br>
+            • सर्व ताज्या उत्पादनांची डिलिव्हरी बेलवंडी, काष्टी आणि श्रीगोंदा परिसरातील ग्राहकांना साधारण २४ ते ४८ तासांच्या आत केली जाईल.<br>
+            • <span style="color:#2E7D32; font-weight:bold;">खास ऑफर: ₹ ५०० पेक्षा जास्त किमतीच्या ऑर्डरवर डिलिव्हरी पूर्णपणे मोफत (Free Delivery) असेल!</span><br>
+            • डिलिव्हरीसाठी अचूक पत्ता आणि संपर्क क्रमांक देणे बंधनकारक आहे. चुकीच्या पत्त्यामुळे डिलिव्हरी न झाल्यास कंपनी जबाबदार राहणार नाही.</p>
+            <br>
+            <p><strong>३. रिटर्न्स आणि रिप्लेसमेंट (Return Policy)</strong><br>
+            • फळे, भाजीपाला आणि सेंद्रिय उत्पादने ही नाशवंत (Perishable) असल्याने, एकदा विकलेला माल परत (Return) घेतला जाणार नाही.<br>
+            • परंतु, डिलिव्हरीच्या वेळी माल खराब किंवा डॅमेज अवस्थेत मिळाल्यास, ग्राहकाने त्वरित फोटो काढून संपर्क साधावा. योग्य पडताळणीनंतर माल बदलून दिला जाईल.</p>
+            <br>
+            <p><strong>४. गोपनीयतेची हमी (Privacy Policy)</strong><br>
+            • ग्राहकाचे नाव, पत्ता आणि संपर्क क्रमांक केवळ ऑर्डर पूर्ण करण्यासाठी वापरला जाईल. ग्राहकांचा डेटा अत्यंत सुरक्षित ठेवला जाईल आणि इतर कोणत्याही तृतीय पक्षाला दिला जाणार नाही.</p>
+            <br>
+            <p><strong>५. पेमेंटचे पर्याय (Payment Policy)</strong><br>
+            • सध्या आमच्याकडे केवळ <strong>'कॅश ऑन डिलिव्हरी' (COD)</strong> आणि डिलिव्हरीच्या वेळी <strong>'UPI (PhonePe/GPay)'</strong> द्वारे पेमेंट स्वीकारले जाईल.</p>
+            <br>
+            <p><strong>६. किमान ऑर्डर आणि डिलिव्हरी चार्ज (Minimum Order Value)</strong><br>
+            • किमान ₹ २०० ची ऑर्डर देणे आवश्यक आहे. ₹ ५०० पेक्षा जास्त रकमेच्या ऑर्डरवर डिलिव्हरी मोफत (Free Delivery) राहील. त्याखालील ऑर्डरसाठी ₹ ३० डिलिव्हरी चार्ज लागू होईल.</p>
+            <br>
+            <p><strong>७. वजनातील नैसर्गिक तफावत (Weight Variation)</strong><br>
+            • शेतमाल आणि ताजी उत्पादने असल्याने प्रत्यक्ष डिलिव्हरीच्या वेळी उत्पादनांच्या वजनात ५ ते १० ग्रॅमचा नैसर्गिक फरक असू शकतो.</p>
+            <br>
+            <p><strong>८. उत्पादनाची उपलब्धता (Product Availability)</strong><br>
+            • सेंद्रिय उत्पादने थेट निसर्गावर आणि हंगामावर अवलंबून असल्याने, काही वेळा वेबसाईटवर दिसणारी उत्पादने 'आउट ऑफ स्टॉक' (Out of Stock) असू शकतात. अशा वेळी ग्राहकाला पूर्वकल्पना दिली जाईल.</p>
+        </div>
+    </section>
+
+    <!-- ===== फूटर ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4><i class="fas fa-leaf"></i> हिरवा मळा</h4>
+                    <p>सेंद्रिय उत्पादनांचा विश्वासार्ह स्रोत.</p>
+                    <p><i class="fas fa-map-marker-alt"></i> पुणे, महाराष्ट्र</p>
+                    <p><i class="fas fa-envelope"></i> Adagale2005@gamil.com</p>
+                    <p><i class="fas fa-phone"></i> +91 7507093235</p>
+                </div>
+                <div>
+                    <h4>दुवे</h4>
+                    <p><a href="#home">मुख्यपान</a></p>
+                    <p><a href="#about">आमच्याबद्दल</a></p>
+                    <p><a href="#products">उत्पादने</a></p>
+                    <p><a href="#tracking">ट्रॅकिंग</a></p>
+                    <p><a href="#contact">संपर्क</a></p>
+                </div>
+                <div>
+                    <h4>आम्हाला फॉलो करा</h4>
+                    <div class="social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; २०२६ हिरवा मळा. सर्व हक्क राखीव. डिझाइन: <strong>तुमचे नाव</strong>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== व्हॉट्सॲप फ्लोटिंग बटण ===== -->
+    <a href="https://wa.me/917507093235" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== स्क्रोल-टू-टॉप बटण ===== -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="वर जा">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ===== कार्ट सायडबार ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> तुमची कार्ट</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <!-- कार्ट आयटम्स JS मधून येतील -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary" style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 15px; font-size: 0.95rem; color: #555;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>सबटोटल (Subtotal):</span>
+                    <span id="cartSubtotalDisplay">₹ ०</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>GST (१८%):</span>
+                    <span id="cartGSTDisplay">₹ ०</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>डिलिव्हरी चार्ज:</span>
+                    <span id="cartDeliveryDisplay">₹ ०</span>
+                </div>
+            </div>
+            <div class="cart-total" style="border-top: 1px dashed #ccc; padding-top: 10px; margin-bottom: 15px;">
+                <span>एकूण बिल:</span>
+                <span id="cartTotalDisplay">₹ ०</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" onclick="openCheckoutModal()">
+                <i class="fab fa-whatsapp"></i> ऑर्डर करा (Checkout)
+            </button>
+            <p id="minOrderWarning" style="color: #d32f2f; font-size: 0.85rem; text-align: center; margin-top: 10px; display: none;">किमान ऑर्डर ₹ ५० असणे आवश्यक आहे.</p>
+        </div>
+    </div>
+    
+    <!-- ===== Checkout Modal ===== -->
+    <div class="checkout-modal" id="checkoutModal">
+        <button class="close-btn" onclick="closeCheckoutModal()">&times;</button>
+        <h3><i class="fas fa-truck"></i> डिलिव्हरी माहिती</h3>
+        
+        <div style="background-color: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px dashed #4caf50;">
+            <h4 style="margin-top: 0; color: #2e7d32;">बिलाचा तपशील (Bill Summary)</h4>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="text" id="coupon-code" placeholder="Coupon / Referral Code (उदा. HIRWA10)" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <button type="button" onclick="applyCoupon()" style="background-color: #2e7d32; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">Apply</button>
+            </div>
+            
+            <ul style="list-style-type: none; padding: 0; font-size: 14px; color: #333; line-height: 1.8;">
+                <li>✅ उत्पादनांची एकूण किंमत: <strong id="checkout-subtotal">₹ 0</strong></li>
+                <li id="checkout-discount-row" style="display:none; color: #d32f2f;">🔥 कुपन डिस्काउंट: <strong id="checkout-discount">- ₹ 0</strong></li>
+                <li>➕ १८% GST: <strong id="checkout-gst">₹ 0</strong></li>
+                <li>🚚 होम डिलिव्हरी चार्ज: <strong id="checkout-delivery">₹ 0</strong> <span style="font-size: 11px; color: #f44336;">(₹ ५०० वरील ऑर्डरवर मोफत)</span></li>
+                <li style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 16px; color: #d32f2f;">अंतिम देय रक्कम: <strong id="checkout-final">₹ 0</strong></li>
+            </ul>
+
+            <div style="background-color: #fff9c4; padding: 8px; border-radius: 4px; margin-top: 15px; font-size: 12px; color: #f57f17; font-weight: bold; text-align: center;">
+                ⚠️ सूचना: किमान ऑर्डर रक्कम ₹ ५० आणि कमाल मर्यादा ₹ २,००,००० आवश्यक आहे.
+            </div>
+        </div>
+
+        <form id="modalCheckoutForm" onsubmit="return processOrder(event)">
+            <div class="form-group">
+                <label>पूर्ण नाव</label>
+                <input type="text" id="custName" required placeholder="उदा. रमेश पाटील">
+            </div>
+            <div class="form-group">
+                <label>मोबाईल नंबर</label>
+                <input type="tel" id="custMobile" required pattern="[0-9]{10}" placeholder="उदा. 9876543210">
+            </div>
+            <div class="form-group">
+                <label>संपूर्ण पत्ता</label>
+                <textarea id="custAddress" required rows="3" placeholder="घर क्र., सोसायटी, गाव/शहर"></textarea>
+            </div>
+            
+            <div style="margin: 15px 0; padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #f9f9f9; text-align: left;">
+                <h4 style="margin-top: 0; margin-bottom: 10px; font-size: 16px; color: #1C1C1C;">पेमेंटचे पर्याय (Payment Options)</h4>
+                <label style="display: block; margin-bottom: 10px; font-size: 15px; cursor: pointer; color: #444; font-weight: normal;">
+                    <input type="radio" name="payment_method" value="COD" checked style="width: auto; margin-right: 5px;">
+                    कॅश ऑन डिलिव्हरी (Cash on Delivery)
+                </label>
+                <label style="display: block; font-size: 15px; color: #999; cursor: not-allowed; font-weight: normal; margin-bottom: 0;">
+                    <input type="radio" name="payment_method" value="Online" disabled style="width: auto; margin-right: 5px;">
+                    Online Payment (UPI/Card)
+                    <span style="background-color: #ff9800; color: white; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 8px; font-weight: bold;">Coming Soon</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="display: flex; align-items: start; gap: 10px; margin-bottom: 20px;">
+                <input type="checkbox" id="termsCheckbox" name="terms" required style="width: auto; margin-top: 5px;">
+                <label for="termsCheckbox" style="font-size: 14px; font-weight: 400; color: #555; margin-bottom: 0;">मला हिरवा मळाचे <a href="#terms-section" style="color: #2E7D32; text-decoration: underline;" onclick="closeCheckoutModal()">सर्व नियम आणि अटी</a> मान्य आहेत.</label>
+            </div>
+            <button type="submit" class="submit-btn" id="confirmOrderBtn">
+                <span>Confirm Order</span>
+                <div class="spinner" id="btnSpinner"></div>
+            </button>
+        </form>
+    </div>
+
+    <!-- ===== Success Popup ===== -->
+    <div class="success-popup" id="successPopup">
+        <h2><i class="fas fa-check-circle"></i> अभिनंदन!</h2>
+        <p>तुमची ऑर्डर यशस्वीरीत्या नोंदवली गेली आहे.</p>
+        <div class="order-id" id="displayOrderId">HM-1234</div>
+        
+        <!-- Live Tracking Status -->
+        <div style="background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #c8e6c9;">
+            <h4 style="margin: 0 0 10px 0; color: #2E7D32; font-size: 1.1rem;">Live Tracking 📍</h4>
+            <div id="liveTrackingStatus" style="font-weight: bold; color: #FF6F00; font-size: 1.1rem;">
+                <i class="fas fa-box"></i> ऑर्डर प्राप्त झाली (Processing)
+            </div>
+        </div>
+
+        <p>आम्ही लवकरच तुमच्याशी संपर्क साधू.</p>
+        
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+            <button class="btn-sm" style="background:#d32f2f; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;" id="cancelOrderBtn" onclick="cancelRecentOrder()">ऑर्डर कॅन्सल करा</button>
+            <button class="btn-sm" style="background:#2E7D32; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold;" onclick="closeSuccessPopup()">बंद करा</button>
+        </div>
+    </div>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // ---------- हॅम्बर्गर मेनू ----------
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // नेव्हिगेशन लिंक क्लिक केल्यावर मेनू बंद करा (मोबाईल)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // ---------- स्क्रोल-टू-टॉप बटण ----------
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+        scrollBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ---------- फेड-इन ॲनिमेशन (Intersection Observer) ----------
+        const fadeElements = document.querySelectorAll('.fade-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ---------- कार्ट सिस्टीम (Local Storage) ----------
+        let cart = JSON.parse(localStorage.getItem('hirwaMalaCart')) || [];
+        const WHATSAPP_NUMBER = "917507093235"; 
+        let currentOrderId = '';
+
+        function cancelRecentOrder() {
+            if(confirm("तुम्हाला नक्की ही ऑर्डर कॅन्सल करायची आहे का? (५०% रिफंड पॉलिसी लागू)")) {
+                // Update tracking UI
+                const statusDiv = document.getElementById('liveTrackingStatus');
+                statusDiv.innerHTML = '<i class="fas fa-times-circle"></i> ऑर्डर रद्द करण्यात आली आहे (Cancelled)';
+                statusDiv.style.color = '#d32f2f';
+                
+                // Hide Cancel button
+                document.getElementById('cancelOrderBtn').style.display = 'none';
+
+                // Open WhatsApp to notify owner
+                const whatsappMessage = `*ऑर्डर कॅन्सल!* ❌%0A%0Aमाझी ऑर्डर (ID: ${currentOrderId}) कृपया कॅन्सल करा.`;
+                const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+                window.open(whatsappURL, '_blank');
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem('hirwaMalaCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            saveCart();
+            // ओपन कार्ट सायडबार
+            document.getElementById('cartSidebar').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+            document.getElementById('cartOverlay').classList.toggle('active');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const totalDisplay = document.getElementById('cartTotalDisplay');
+            
+            badge.innerText = cart.length;
+            container.innerHTML = '';
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#888; margin-top:20px;">तुमची कार्ट रिकामी आहे.</p>';
+                document.getElementById('cartSubtotalDisplay').innerText = '₹ ०';
+                document.getElementById('cartGSTDisplay').innerText = '₹ ०';
+                document.getElementById('cartDeliveryDisplay').innerText = '₹ ०';
+                totalDisplay.innerText = '₹ ०';
+                document.getElementById('checkoutBtn').disabled = true;
+                document.getElementById('checkoutBtn').style.opacity = '0.5';
+                document.getElementById('minOrderWarning').style.display = 'none';
+                return;
+            }
+
+            let subtotal = 0;
+            cart.forEach((item, index) => {
+                subtotal += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>₹ ${item.price}</p>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            let gst = Math.round(subtotal * 0.18);
+            let delivery = (subtotal >= 500 || subtotal === 0) ? 0 : 40;
+            let total = subtotal + gst + delivery;
+
+            document.getElementById('cartSubtotalDisplay').innerText = `₹ ${subtotal}`;
+            document.getElementById('cartGSTDisplay').innerText = `₹ ${gst}`;
+            document.getElementById('cartDeliveryDisplay').innerText = (delivery === 0) ? 'मोफत' : '₹ ४०';
+            totalDisplay.innerText = `₹ ${total}`;
+
+            // Minimum order validation (50 Rs) and Max (2,00,000)
+            if (subtotal > 0 && subtotal < 50) {
+                document.getElementById('checkoutBtn').disabled = true;
+                document.getElementById('checkoutBtn').style.opacity = '0.5';
+                document.getElementById('minOrderWarning').innerText = 'किमान ऑर्डर ₹ ५० असणे आवश्यक आहे.';
+                document.getElementById('minOrderWarning').style.display = 'block';
+            } else if (subtotal > 200000) {
+                document.getElementById('checkoutBtn').disabled = true;
+                document.getElementById('checkoutBtn').style.opacity = '0.5';
+                document.getElementById('minOrderWarning').innerText = 'कमाल मर्यादा ₹ २,००,००० च्या वर आहे.';
+                document.getElementById('minOrderWarning').style.display = 'block';
+            } else {
+                document.getElementById('checkoutBtn').disabled = false;
+                document.getElementById('checkoutBtn').style.opacity = '1';
+                document.getElementById('minOrderWarning').style.display = 'none';
+            }
+        }
+
+        // Initialize cart on load
+        renderCart();
+
+        // ---------- Checkout Form & Triple Integration ----------
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert("तुमची कार्ट रिकामी आहे! कृपया आधी काही उत्पादने निवडा.");
+                return;
+            }
+            
+            // Reset discount when reopening
+            appliedDiscountPercent = 0;
+            couponCodeStr = "";
+            if (document.getElementById('coupon-code')) document.getElementById('coupon-code').value = '';
+            
+            updateCheckoutBill();
+            
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function applyCoupon() {
+            const codeInput = document.getElementById('coupon-code').value.trim().toUpperCase();
+            if (codeInput === 'HIRWA10' || codeInput === 'FARM10') {
+                appliedDiscountPercent = 10;
+                couponCodeStr = codeInput;
+                alert('कुपन लागू झाले! तुम्हाला १०% डिस्काउंट मिळाला आहे.');
+            } else if (codeInput === 'VIP20') {
+                appliedDiscountPercent = 20;
+                couponCodeStr = codeInput;
+                alert('VIP कुपन लागू झाले! तुम्हाला २०% डिस्काउंट मिळाला आहे.');
+            } else if (codeInput !== '') {
+                appliedDiscountPercent = 0;
+                couponCodeStr = "";
+                alert('चुकीचा कुपन कोड. कृपया पुन्हा प्रयत्न करा.');
+            }
+            updateCheckoutBill();
+        }
+
+        function updateCheckoutBill() {
+            let subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+            let discountAmt = Math.round(subtotal * (appliedDiscountPercent / 100));
+            let discountedSubtotal = subtotal - discountAmt;
+            
+            let gst = Math.round(discountedSubtotal * 0.18);
+            let delivery = (discountedSubtotal >= 500 || discountedSubtotal === 0) ? 0 : 40;
+            let finalAmount = discountedSubtotal + gst + delivery;
+
+            document.getElementById('checkout-subtotal').innerText = `₹ ${subtotal}`;
+            if (appliedDiscountPercent > 0) {
+                document.getElementById('checkout-discount-row').style.display = 'block';
+                document.getElementById('checkout-discount').innerText = `- ₹ ${discountAmt} (${appliedDiscountPercent}%)`;
+            } else {
+                document.getElementById('checkout-discount-row').style.display = 'none';
+            }
+            document.getElementById('checkout-gst').innerText = `₹ ${gst}`;
+            document.getElementById('checkout-delivery').innerText = (delivery === 0) ? 'मोफत' : '₹ ४०';
+            document.getElementById('checkout-final').innerText = `₹ ${finalAmount}`;
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function processOrder(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('confirmOrderBtn');
+            const spinner = document.getElementById('btnSpinner');
+            
+            // Show loading spinner
+            btn.disabled = true;
+            spinner.style.display = 'block';
+            btn.querySelector('span').innerText = 'Processing...';
+
+            // Get form values
+            const name = document.getElementById('custName').value.trim();
+            const mobile = document.getElementById('custMobile').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            
+            // Generate Dynamic Order ID (HM-xxxx)
+            const orderId = 'HM-' + Math.floor(1000 + Math.random() * 9000);
+            currentOrderId = orderId;
+
+            // Reset tracking UI for new order
+            document.getElementById('liveTrackingStatus').innerHTML = '<i class="fas fa-box"></i> ऑर्डर प्राप्त झाली (Processing)';
+            document.getElementById('liveTrackingStatus').style.color = '#FF6F00';
+            document.getElementById('cancelOrderBtn').style.display = 'block';
+
+            // API delay (2 seconds)
+            setTimeout(() => {
+                
+                let itemsList = cart.map(item => item.name).join(', ');
+                
+                let subtotalAmt = cart.reduce((sum, item) => sum + item.price, 0);
+                let discountAmt = Math.round(subtotalAmt * (appliedDiscountPercent / 100));
+                let discountedSubtotal = subtotalAmt - discountAmt;
+                
+                let gstAmt = Math.round(discountedSubtotal * 0.18);
+                let deliveryAmt = (discountedSubtotal >= 500) ? 0 : 40;
+                let finalTotal = discountedSubtotal + gstAmt + deliveryAmt;
+
+                const orderData = {
+                    OrderId: orderId,
+                    Name: name,
+                    Mobile: mobile,
+                    Address: address,
+                    Items: itemsList,
+                    Subtotal: subtotalAmt,
+                    Discount: discountAmt,
+                    CouponCode: couponCodeStr,
+                    GST: gstAmt,
+                    DeliveryCharge: deliveryAmt,
+                    Total: finalTotal,
+                    
+                    // Added for Google Apps Script Compatibility
+                    orderId: orderId,
+                    date: new Date().toLocaleDateString('en-IN'),
+                    customer: name + " (" + mobile + ")",
+                    address: address,
+                    bill: "₹" + finalTotal,
+                    status: "Processing"
+                };
+
+                // 1. Formspree Integration (Email)
+                const formspreeURL = 'https://formspree.io/f/xbdnynvk';
+                fetch(formspreeURL, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                })
+                .then(() => console.log('ईमेल फॉर्म्सप्री द्वारे यशस्वीरित्या पाठवला!'))
+                .catch(error => console.error('ईमेल पाठवताना अडचण:', error));
+                
+                // 2. Google Sheets Integration (Live)
+                const googleSheetURL = 'https://script.google.com/macros/s/AKfycbyledOmJP0GOtdFrRGMKrgjAyD0MWGbV2HCLEtUqc5anNaQSWY2ZFvlAWaQ61f6akE/exec';
+                fetch(googleSheetURL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(orderData)
+                })
+                .then(() => console.log('डेटा गुगल शीटमध्ये यशस्वीरित्या पाठवला!'))
+                .catch(error => console.error('अडचण आली आहे:', error));
+
+                // 3. WhatsApp Message Generation
+                let message = `*नवीन ऑर्डर!* 📦\n*Order ID:* ${orderId}\n\n*ग्राहकाची माहिती:*\nनाव: ${name}\nमोबाईल: ${mobile}\nपत्ता: ${address}\n\n*ऑर्डर डिटेल्स:*\n`;
+                
+                cart.forEach((item, i) => {
+                    message += `${i+1}. ${item.name} - ₹${item.price}\n`;
+                });
+                
+                message += `\n*उत्पादनांची किंमत:* ₹${subtotalAmt}`;
+                if (discountAmt > 0) {
+                    message += `\n*कुपन डिस्काउंट (${couponCodeStr}):* - ₹${discountAmt}`;
+                }
+                message += `\n*GST (18%):* ₹${gstAmt}`;
+                message += `\n*डिलिव्हरी चार्ज:* ` + (deliveryAmt === 0 ? `मोफत` : `₹ ४०`);
+                message += `\n*एकूण बिल: ₹${finalTotal}*`;
+
+                const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+
+                // Cleanup modal & cart
+                cart = [];
+                saveCart();
+                closeCheckoutModal();
+                toggleCart();
+                
+                // Reset Button
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                btn.querySelector('span').innerText = 'Confirm Order';
+                document.getElementById('modalCheckoutForm').reset();
+
+                // Show success popup with Order ID
+                document.getElementById('displayOrderId').innerText = orderId;
+                document.getElementById('successPopup').style.display = 'block';
+                
+            }, 2000);
+            return false;
+        }
+
+        function closeSuccessPopup() {
+            document.getElementById('successPopup').style.display = 'none';
+        }
+
+        // ---------- ऑर्डर ट्रॅकिंग (Live Tracking) ----------
+        function handleTracking(e) {
+            e.preventDefault();
+            const trackId = document.getElementById('trackId').value.trim();
+            const resultBox = document.getElementById('trackingResult');
+            
+            if (trackId === '') return;
+
+            // Loading state
+            resultBox.className = 'tracking-result';
+            resultBox.style.display = 'block';
+            resultBox.innerHTML = '<i class="fas fa-spinner fa-spin"></i> शोधत आहे... कृपया थांबा.';
+
+            // The exact same Google Apps Script URL used for checkout
+            const googleSheetURL = 'https://script.google.com/macros/s/AKfycbyledOmJP0GOtdFrRGMKrgjAyD0MWGbV2HCLEtUqc5anNaQSWY2ZFvlAWaQ61f6akE/exec';
+            
+            fetch(googleSheetURL + "?trackId=" + encodeURIComponent(trackId))
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === "success") {
+                        resultBox.className = 'tracking-result success';
+                        let statusIcon = "fa-box-open";
+                        let statusText = data.orderStatus;
+                        let statusColor = "#388e3c"; // Default Green
+                        
+                        if(statusText.toLowerCase().includes("deliver")) {
+                            statusIcon = "fa-check-circle";
+                        }
+                        else if(statusText.toLowerCase().includes("dispatch") || statusText.toLowerCase().includes("out for")) {
+                            statusIcon = "fa-truck";
+                        }
+                        else if(statusText.toLowerCase().includes("cancel") || statusText.includes("रद्द")) {
+                            statusIcon = "fa-times-circle";
+                            statusColor = "#d32f2f"; // Red for cancelled
+                        }
+                        
+                        resultBox.innerHTML = `<i class="fas ${statusIcon}" style="color: ${statusColor}"></i> <span style="color: ${statusColor}">ऑर्डर स्टेटस: <strong>${statusText}</strong></span>`;
+                    } else {
+                        resultBox.className = 'tracking-result error';
+                        resultBox.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${data.message || "ऑर्डर सापडली नाही."}`;
+                    }
+                })
+                .catch(error => {
+                    resultBox.className = 'tracking-result error';
+                    resultBox.innerHTML = `<i class="fas fa-exclamation-circle"></i> इंटरनेट कनेक्शन तपासा किंवा काही वेळाने प्रयत्न करा.`;
+                    console.error("Tracking Error:", error);
+                });
+                
+            return false;
+        }
+
+        // ---------- फॉर्म व्हॅलिडेशन (संपर्क) ----------
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name');
+            const mobile = document.getElementById('mobile');
+            const message = document.getElementById('message');
+            const nameError = document.getElementById('nameError');
+            const mobileError = document.getElementById('mobileError');
+            const messageError = document.getElementById('messageError');
+
+            let isValid = true;
+
+            // नाव तपासा
+            if (name.value.trim() === '') {
+                name.classList.add('error');
+                nameError.classList.add('show');
+                isValid = false;
+            } else {
+                name.classList.remove('error');
+                nameError.classList.remove('show');
+            }
+
+            // मोबाईल तपासा (१० अंकी, फक्त अंक)
+            const mobileVal = mobile.value.trim();
+            const mobileRegex = /^[0-9]{10}$/;
+            if (!mobileRegex.test(mobileVal)) {
+                mobile.classList.add('error');
+                mobileError.classList.add('show');
+                isValid = false;
+            } else {
+                mobile.classList.remove('error');
+                mobileError.classList.remove('show');
+            }
+
+            // संदेश तपासा
+            if (message.value.trim() === '') {
+                message.classList.add('error');
+                messageError.classList.add('show');
+                isValid = false;
+            } else {
+                message.classList.remove('error');
+                messageError.classList.remove('show');
+            }
+
+            if (isValid) {
+                // Formspree (Contact Form)
+                fetch('https://formspree.io/f/xbdnynvk', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        Name: name.value.trim(),
+                        Mobile: mobile.value.trim(),
+                        Message: message.value.trim()
+                    })
+                })
+                .then(() => {
+                    alert('धन्यवाद! तुमचा संदेश यशस्वीरीत्या पाठवला गेला.');
+                    document.getElementById('contactForm').reset();
+                })
+                .catch(err => {
+                    alert('माफ करा, काहीतरी अडचण आली. कृपया पुन्हा प्रयत्न करा.');
+                });
+            }
+            return false;
+        }
+    </script>
+
+    <!-- Google Transliteration API (English to Marathi Keyboard) -->
+    <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type="text/javascript">
+        google.load("elements", "1", { packages: "transliteration" });
+        
+        function enableMarathiTyping() {
+            var options = {
+                sourceLanguage: 'en',
+                destinationLanguage: ['mr'],
+                shortcutKey: 'ctrl+g',
+                transliterationEnabled: true
+            };
+            
+            var control = new google.elements.transliteration.TransliterationControl(options);
+            
+            var idsToTransliterate = ['custName', 'custAddress', 'name', 'message'];
+            control.makeTransliteratable(idsToTransliterate);
+        }
+        google.setOnLoadCallback(enableMarathiTyping);
+    </script>
+</body>
+</html>

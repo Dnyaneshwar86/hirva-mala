@@ -1,0 +1,87 @@
+/* Responsive Design */
+
+/* Large Desktops */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1320px;
+  }
+  .section-title {
+    font-size: 3rem;
+  }
+}
+
+/* Desktops and Laptops */
+@media (max-width: 1024px) {
+  :root {
+    --spacing-12: 80px;
+    --spacing-10: 64px;
+  }
+  .section-title {
+    font-size: 2.25rem;
+  }
+  
+  /* Update Grid columns */
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  :root {
+    --spacing-12: 64px;
+    --spacing-10: 48px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  
+  /* Hide desktop menu, show hamburger */
+  .desktop-menu {
+    display: none !important;
+  }
+  
+  .mobile-menu-btn {
+    display: block !important;
+  }
+  
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 425px) {
+  .grid-3, .grid-4, .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero-buttons .btn {
+    width: 100%;
+  }
+  
+  .section-padding {
+    padding: var(--spacing-8) 0;
+  }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 320px) {
+  html {
+    font-size: 14px;
+  }
+}
