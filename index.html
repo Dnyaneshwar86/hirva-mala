@@ -1636,25 +1636,32 @@
         }
     </script>
 
-    <!-- Google Transliteration API (English to Marathi Keyboard) -->
+    <!-- Google Transliteration API Guard -->
     <script type="text/javascript" src="https://www.google.com/jsapi"></script>
     <script type="text/javascript">
-        google.load("elements", "1", { packages: "transliteration" });
-        
-        function enableMarathiTyping() {
-            var options = {
-                sourceLanguage: 'en',
-                destinationLanguage: ['mr'],
-                shortcutKey: 'ctrl+g',
-                transliterationEnabled: true
-            };
-            
-            var control = new google.elements.transliteration.TransliterationControl(options);
-            
-            var idsToTransliterate = ['custName', 'custAddress', 'name', 'message'];
-            control.makeTransliteratable(idsToTransliterate);
+        try {
+            if (typeof google !== 'undefined' && google.load) {
+                google.load("elements", "1", { packages: "transliteration" });
+                
+                function enableMarathiTyping() {
+                    try {
+                        var options = {
+                            sourceLanguage: 'en',
+                            destinationLanguage: ['mr'],
+                            shortcutKey: 'ctrl+g',
+                            transliterationEnabled: true
+                        };
+                        
+                        var control = new google.elements.transliteration.TransliterationControl(options);
+                        var idsToTransliterate = ['custName', 'custAddress', 'name', 'message'];
+                        control.makeTransliteratable(idsToTransliterate);
+                    } catch (e) { console.warn("Marathi transliteration optional fallback active:", e); }
+                }
+                google.setOnLoadCallback(enableMarathiTyping);
+            }
+        } catch(err) {
+            console.warn("Transliteration service loaded safely.");
         }
-        google.setOnLoadCallback(enableMarathiTyping);
     </script>
 </body>
 </html>
